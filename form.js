@@ -46,7 +46,7 @@ const inputsValidationStatus = {
 };
 
 function validateCallsign(e) {
-  const trimmedValue = e.target.value;
+  const trimmedValue = e.target.value.trim();
   let length = trimmedValue.length;
 
   const errorMessages = {
@@ -91,6 +91,32 @@ function validateCallsign(e) {
   inputsValidationStatus.callsign.checked = true;
 }
 
+function validateEmail(e) {
+  const value = e.target.value;
+  const errorMessage = "Enter a valid email, like you@example.com";
+
+  const errorMessageElement =
+    formElements.email.parentElement.querySelector(".error-message");
+
+  const errorMessageContainer = formElements.email.parentElement.querySelector(
+    ".error-msg-container",
+  );
+
+  if (!value.length) {
+    errorMessageContainer.classList.add("hidden");
+    return;
+  }
+
+  if (!validationRegexs.email.test(value)) {
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessage;
+  } else {
+    errorMessageContainer.classList.add("hidden");
+  }
+
+  inputsValidationStatus.email.checked = true;
+}
+
 formElements.callsing.addEventListener("blur", (e) => {
   validateCallsign(e);
 });
@@ -98,6 +124,16 @@ formElements.callsing.addEventListener("blur", (e) => {
 formElements.callsing.addEventListener("input", (e) => {
   if (inputsValidationStatus.callsign.checked) {
     validateCallsign(e);
+  }
+});
+
+formElements.email.addEventListener("blur", (e) => {
+  validateEmail(e);
+});
+
+formElements.email.addEventListener("input", (e) => {
+  if (inputsValidationStatus.email.checked) {
+    validateEmail(e);
   }
 });
 
