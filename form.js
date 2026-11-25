@@ -117,6 +117,48 @@ function validateEmail(e) {
   inputsValidationStatus.email.checked = true;
 }
 
+function validatePassword(e) {
+  const value = e.target.value;
+  let length = value.length;
+
+  const errorMessages = {
+    missing: "Enter a password",
+    tooShort: "Use at least 8 characters",
+  };
+
+  const errorMessageElement =
+    formElements.password.parentElement.parentElement.querySelector(
+      ".error-message",
+    );
+
+  const errorMessageContainer =
+    formElements.password.parentElement.parentElement.querySelector(
+      ".error-msg-container",
+    );
+
+  const infoMessageElement =
+    formElements.password.parentElement.parentElement.querySelector(
+      ".info-msg",
+    );
+
+  if (!length) {
+    infoMessageElement.classList.remove("hidden");
+    errorMessageContainer.classList.add("hidden");
+    return;
+  }
+
+  if (length < 8) {
+    infoMessageElement.classList.add("hidden");
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.tooShort;
+  } else {
+    infoMessageElement.classList.remove("hidden");
+    errorMessageContainer.classList.add("hidden");
+  }
+
+  inputsValidationStatus.password.checked = true;
+}
+
 formElements.callsing.addEventListener("blur", (e) => {
   validateCallsign(e);
 });
@@ -134,6 +176,16 @@ formElements.email.addEventListener("blur", (e) => {
 formElements.email.addEventListener("input", (e) => {
   if (inputsValidationStatus.email.checked) {
     validateEmail(e);
+  }
+});
+
+formElements.password.addEventListener("blur", (e) => {
+  validatePassword(e);
+});
+
+formElements.password.addEventListener("input", (e) => {
+  if (inputsValidationStatus.password.checked) {
+    validatePassword(e);
   }
 });
 
