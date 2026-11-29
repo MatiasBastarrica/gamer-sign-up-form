@@ -45,6 +45,30 @@ const inputsValidationStatus = {
   },
 };
 
+function updateStrenthMeter(levels, levelScore) {
+  levels.forEach((levelBar, index) => {
+    if (index <= levelScore - 1) {
+      // levelBar.classList.forEach((className) => {
+      //   levelBar.classList.remove(className);
+      // });
+      switch (levelScore) {
+        case 1:
+          levelBar.style.backgroundColor = "hsl(4 100% 74%)";
+          break;
+        case 2:
+          levelBar.style.backgroundColor = "hsl(40 100% 65%)";
+          break;
+        case 3:
+        case 4:
+          levelBar.style.backgroundColor = "hsl(77 90% 59%)";
+          break;
+      }
+    } else {
+      levelBar.style.backgroundColor = "hsl(211 22% 24%)";
+    }
+  });
+}
+
 function validateCallsign(e) {
   const trimmedValue = e.target.value.trim();
   let length = trimmedValue.length;
@@ -126,6 +150,12 @@ function validatePassword(e) {
     tooShort: "Use at least 8 characters",
   };
 
+  const strengthLevelRegexs = {
+    lowerAndUpper: /^(?=.*[a-z])(?=.*[A-Z])/,
+    hasNumber: /\d/,
+    hasSymbol: /[^a-zA-Z0-9\s]/,
+  };
+
   const errorMessageElement =
     formElements.password.parentElement.parentElement.querySelector(
       ".error-message",
@@ -141,6 +171,15 @@ function validatePassword(e) {
       ".info-msg",
     );
 
+  const passowrdStrengthContainer =
+    formElements.password.parentElement.parentElement.querySelector(
+      ".password-strength-container",
+    );
+
+  const strengthBars = passowrdStrengthContainer.querySelectorAll("div");
+
+  let strengthScore = 0;
+
   if (!length) {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
@@ -151,12 +190,32 @@ function validatePassword(e) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooShort;
+    strengthScore++;
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
   }
 
   inputsValidationStatus.password.checked = true;
+
+  if (length >= 8 || length >= 12) {
+    strengthScore++;
+  }
+  if (strengthLevelRegexs.lowerAndUpper.test(value)) {
+    strengthScore++;
+  }
+  if (strengthLevelRegexs.hasNumber.test(value)) {
+    strengthScore++;
+  }
+  if (strengthLevelRegexs.hasSymbol.test(value)) {
+    strengthScore++;
+  }
+
+  if (strengthScore > 4) {
+    strengthScore = 4;
+  }
+
+  updateStrenthMeter(strengthBars, strengthScore);
 }
 
 formElements.callsing.addEventListener("blur", (e) => {
