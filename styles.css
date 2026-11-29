@@ -298,26 +298,10 @@ h1 {
   margin-block-start: 0.2rem;
 }
 
-/* .level-base {
-  background-color: var(--clr-neutral-700);
-}
-
-.level-good,
-.level-strong {
-  background-color: var(--lime-500);
-}
-
-.level-fair {
-  background-color: var(--amber-400);
-}
-
-.level-weak {
-  background-color: var(--red-400);
-} */
-
 .password-strength-container > div {
   height: 0.2rem;
   flex: 1;
+  background-color: var(--clr-neutral-700);
 }
 
 .checkbox-container {

@@ -2,7 +2,7 @@ export const formElements = {
   callsing: document.querySelector("#callsign"),
   email: document.querySelector("#email"),
   password: document.querySelector("#password"),
-  confirmPassword: document.querySelector("#confirm-passowrd"),
+  confirmPassword: document.querySelector("#confirm-password"),
   termsAndPrivacy: document.querySelector("#terms-and-privacy"),
   submitBtn: document.querySelector(".submit-btn"),
   passwordsBtns: document.querySelectorAll(".toggle-password-btn"),
@@ -218,6 +218,40 @@ function validatePassword(e) {
   updateStrenthMeter(strengthBars, strengthScore);
 }
 
+function validateConfirmPassword(e) {
+  const value = e.target.value;
+  let length = value.length;
+
+  const errorMessages = {
+    missing: "Enter a password",
+    mismatch: "Passwords don't match",
+  };
+
+  const errorMessageElement =
+    formElements.confirmPassword.parentElement.parentElement.querySelector(
+      ".error-message",
+    );
+
+  const errorMessageContainer =
+    formElements.confirmPassword.parentElement.parentElement.querySelector(
+      ".error-msg-container",
+    );
+
+  if (!length) {
+    errorMessageContainer.classList.add("hidden");
+    return;
+  }
+
+  if (formElements.password.value !== value) {
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.mismatch;
+  } else {
+    errorMessageContainer.classList.add("hidden");
+  }
+
+  inputsValidationStatus.confirmPassword.checked = true;
+}
+
 formElements.callsing.addEventListener("blur", (e) => {
   validateCallsign(e);
 });
@@ -247,6 +281,19 @@ formElements.password.addEventListener("input", (e) => {
     validatePassword(e);
   }
 });
+
+formElements.confirmPassword.addEventListener("blur", (e) => {
+  validateConfirmPassword(e);
+});
+
+formElements.confirmPassword.addEventListener("input", (e) => {
+  if (inputsValidationStatus.confirmPassword.checked) {
+    validateConfirmPassword(e);
+  }
+});
+
+// FIX ERROR:
+// WHEN THE PASSOWRD IS LESS THAN 8 CHAR BUT IT HAS AN UPPER LOWER SYMBOL AND NUMBER IS STILL VALID AND THIS SHOULD'NT BE THE CASE
 
 // Dynamic: fault codes shown on a row when its field has an error
 // Missing Too short Too long Bad character Malformed Mismatch
