@@ -45,7 +45,7 @@ const inputsValidationStatus = {
   },
 };
 
-function updateStrenthMeter(levels, levelScore) {
+function updateStrengthMeter(levels, levelScore) {
   levels.forEach((levelBar, index) => {
     if (index <= levelScore - 1) {
       // levelBar.classList.forEach((className) => {
@@ -67,6 +67,31 @@ function updateStrenthMeter(levels, levelScore) {
       levelBar.style.backgroundColor = "hsl(211 22% 24%)";
     }
   });
+}
+
+function updateStrengthType(levelScore) {
+  const strengthTypeElement = document.querySelector(".strength-type");
+  switch (levelScore) {
+    case 1:
+      strengthTypeElement.style.color = "hsl(4 100% 74%)";
+      strengthTypeElement.textContent = "weak";
+      break;
+    case 2:
+      strengthTypeElement.style.color = "hsl(40 100% 65%)";
+      strengthTypeElement.textContent = "fair";
+      break;
+    case 3:
+      strengthTypeElement.textContent = "good";
+      strengthTypeElement.style.color = "hsl(77 90% 59%)";
+      break;
+    case 4:
+      strengthTypeElement.style.color = "hsl(77 90% 59%)";
+      strengthTypeElement.textContent = "strong";
+      break;
+    default:
+      strengthTypeElement.textContent = "";
+      break;
+  }
 }
 
 function validateCallsign(value, onSubmission) {
@@ -240,7 +265,8 @@ function validatePassword(value, onSubmission) {
     if (!onSubmission) {
       infoMessageElement.classList.remove("hidden");
       errorMessageContainer.classList.add("hidden");
-      updateStrenthMeter(strengthBars, strengthScore);
+      updateStrengthMeter(strengthBars, strengthScore);
+      updateStrengthType(0);
       tickIconContainer.classList.add("hidden");
       formElements.password.style.borderColor = "hsl(210 18% 42%)";
       return;
@@ -284,7 +310,9 @@ function validatePassword(value, onSubmission) {
     strengthScore = 4;
   }
 
-  updateStrenthMeter(strengthBars, strengthScore);
+  updateStrengthMeter(strengthBars, strengthScore);
+
+  updateStrengthType(strengthScore);
 
   if (inputsValidationStatus.confirmPassword.checked) {
     validateConfirmPassword(formElements.confirmPassword.value);

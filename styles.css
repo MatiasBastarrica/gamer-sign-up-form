@@ -305,6 +305,17 @@ h1 {
   right: 0.8rem;
 }
 
+.strength-info {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.strength-type {
+  text-transform: uppercase;
+}
+
 .password-strength-container {
   display: flex;
   gap: 0.4rem;
