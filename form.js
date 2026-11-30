@@ -183,6 +183,7 @@ function validatePassword(e) {
   if (!length) {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
+    updateStrenthMeter(strengthBars, strengthScore);
     return;
   }
 
@@ -194,22 +195,21 @@ function validatePassword(e) {
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
+    if (length >= 8 || length >= 12) {
+      strengthScore++;
+    }
+    if (strengthLevelRegexs.lowerAndUpper.test(value)) {
+      strengthScore++;
+    }
+    if (strengthLevelRegexs.hasNumber.test(value)) {
+      strengthScore++;
+    }
+    if (strengthLevelRegexs.hasSymbol.test(value)) {
+      strengthScore++;
+    }
   }
 
   inputsValidationStatus.password.checked = true;
-
-  if (length >= 8 || length >= 12) {
-    strengthScore++;
-  }
-  if (strengthLevelRegexs.lowerAndUpper.test(value)) {
-    strengthScore++;
-  }
-  if (strengthLevelRegexs.hasNumber.test(value)) {
-    strengthScore++;
-  }
-  if (strengthLevelRegexs.hasSymbol.test(value)) {
-    strengthScore++;
-  }
 
   if (strengthScore > 4) {
     strengthScore = 4;
