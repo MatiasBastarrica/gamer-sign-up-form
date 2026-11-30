@@ -105,11 +105,14 @@ function validateCallsign(value, onSubmission) {
       infoMessageElement.classList.remove("hidden");
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
+      formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
       return;
     }
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.missing;
+    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
+    inputsValidationStatus.callsign.checked = true;
     return;
   }
 
@@ -117,21 +120,25 @@ function validateCallsign(value, onSubmission) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.badCharacter;
+    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
   } else if (length < 3) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooShort;
+    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
   } else if (length > 20) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooLong;
+    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
+    formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
   }
 
   inputsValidationStatus.callsign.checked = true;
@@ -162,10 +169,13 @@ function validateEmail(value, onSubmission) {
     if (!onSubmission) {
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
+      formElements.email.style.borderColor = "hsl(210 18% 42%)";
       return;
     }
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.missing;
+    formElements.email.style.borderColor = "hsl(4 100% 74%)";
+    inputsValidationStatus.email.checked = true;
     return;
   }
 
@@ -173,9 +183,11 @@ function validateEmail(value, onSubmission) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.invalid;
     tickIconContainer.classList.add("hidden");
+    formElements.email.style.borderColor = "hsl(4 100% 74%)";
   } else {
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
+    formElements.email.style.borderColor = "hsl(210 18% 42%)";
   }
 
   inputsValidationStatus.email.checked = true;
@@ -230,10 +242,13 @@ function validatePassword(value, onSubmission) {
       errorMessageContainer.classList.add("hidden");
       updateStrenthMeter(strengthBars, strengthScore);
       tickIconContainer.classList.add("hidden");
+      formElements.password.style.borderColor = "hsl(210 18% 42%)";
       return;
     }
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.missing;
+    formElements.password.style.borderColor = "hsl(4 100% 74%)";
+    inputsValidationStatus.password.checked = true;
     return;
   }
 
@@ -243,10 +258,12 @@ function validatePassword(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.tooShort;
     strengthScore++;
     tickIconContainer.classList.add("hidden");
+    formElements.password.style.borderColor = "hsl(4 100% 74%)";
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
+    formElements.password.style.borderColor = "hsl(210 18% 42%)";
     if (length >= 8 || length >= 12) {
       strengthScore++;
     }
@@ -301,10 +318,13 @@ function validateConfirmPassword(value, onSubmission) {
     if (!onSubmission) {
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
+      formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
       return;
     }
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.missing;
+    formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
+    inputsValidationStatus.confirmPassword.checked = true;
     return;
   }
 
@@ -312,9 +332,11 @@ function validateConfirmPassword(value, onSubmission) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.mismatch;
     tickIconContainer.classList.add("hidden");
+    formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
   } else {
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
+    formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
   }
 
   inputsValidationStatus.confirmPassword.checked = true;
@@ -334,8 +356,11 @@ function validateCheckbox(value, onSubmission) {
   if (!value && onSubmission) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = "Accept the terms to continue";
+    formElements.termsAndPrivacy.style.borderColor = "hsl(4 100% 74%)";
+    inputsValidationStatus.termsAndPrivacy.checked = true;
   } else {
     errorMessageContainer.classList.add("hidden");
+    formElements.termsAndPrivacy.style.borderColor = "hsl(210 18% 42%)";
   }
 
   inputsValidationStatus.termsAndPrivacy.checked = true;
