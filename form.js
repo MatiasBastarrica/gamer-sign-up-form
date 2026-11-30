@@ -216,10 +216,13 @@ function validatePassword(e) {
   }
 
   updateStrenthMeter(strengthBars, strengthScore);
+
+  if (inputsValidationStatus.confirmPassword.checked) {
+    validateConfirmPassword(formElements.confirmPassword.value);
+  }
 }
 
-function validateConfirmPassword(e) {
-  const value = e.target.value;
+function validateConfirmPassword(value) {
   let length = value.length;
 
   const errorMessages = {
@@ -283,12 +286,12 @@ formElements.password.addEventListener("input", (e) => {
 });
 
 formElements.confirmPassword.addEventListener("blur", (e) => {
-  validateConfirmPassword(e);
+  validateConfirmPassword(e.target.value);
 });
 
 formElements.confirmPassword.addEventListener("input", (e) => {
   if (inputsValidationStatus.confirmPassword.checked) {
-    validateConfirmPassword(e);
+    validateConfirmPassword(e.target.value);
   }
 });
 
