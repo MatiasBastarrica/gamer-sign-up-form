@@ -69,8 +69,8 @@ function updateStrenthMeter(levels, levelScore) {
   });
 }
 
-function validateCallsign(e) {
-  const trimmedValue = e.target.value.trim();
+function validateCallsign(value, onSubmission) {
+  const trimmedValue = value.trim();
   let length = trimmedValue.length;
 
   const errorMessages = {
@@ -101,9 +101,15 @@ function validateCallsign(e) {
     );
 
   if (!length) {
-    infoMessageElement.classList.remove("hidden");
-    errorMessageContainer.classList.add("hidden");
-    tickIconContainer.classList.add("hidden");
+    if (!onSubmission) {
+      infoMessageElement.classList.remove("hidden");
+      errorMessageContainer.classList.add("hidden");
+      tickIconContainer.classList.add("hidden");
+      return;
+    }
+    infoMessageElement.classList.add("hidden");
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.missing;
     return;
   }
 
@@ -131,9 +137,11 @@ function validateCallsign(e) {
   inputsValidationStatus.callsign.checked = true;
 }
 
-function validateEmail(e) {
-  const value = e.target.value;
-  const errorMessage = "Enter a valid email, like you@example.com";
+function validateEmail(value, onSubmission) {
+  const errorMessages = {
+    invalid: "Enter a valid email, like you@example.com",
+    missing: "Enter an email",
+  };
 
   const tickIconContainer =
     formElements.email.parentElement.parentElement.querySelector(
@@ -151,14 +159,19 @@ function validateEmail(e) {
     );
 
   if (!value.length) {
-    errorMessageContainer.classList.add("hidden");
-    tickIconContainer.classList.add("hidden");
+    if (!onSubmission) {
+      errorMessageContainer.classList.add("hidden");
+      tickIconContainer.classList.add("hidden");
+      return;
+    }
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.missing;
     return;
   }
 
   if (!validationRegexs.email.test(value)) {
     errorMessageContainer.classList.remove("hidden");
-    errorMessageElement.textContent = errorMessage;
+    errorMessageElement.textContent = errorMessages.invalid;
     tickIconContainer.classList.add("hidden");
   } else {
     errorMessageContainer.classList.add("hidden");
@@ -168,8 +181,7 @@ function validateEmail(e) {
   inputsValidationStatus.email.checked = true;
 }
 
-function validatePassword(e) {
-  const value = e.target.value;
+function validatePassword(value, onSubmission) {
   let length = value.length;
 
   const tickIconContainer =
@@ -213,10 +225,15 @@ function validatePassword(e) {
   let strengthScore = 0;
 
   if (!length) {
-    infoMessageElement.classList.remove("hidden");
-    errorMessageContainer.classList.add("hidden");
-    updateStrenthMeter(strengthBars, strengthScore);
-    tickIconContainer.classList.add("hidden");
+    if (!onSubmission) {
+      infoMessageElement.classList.remove("hidden");
+      errorMessageContainer.classList.add("hidden");
+      updateStrenthMeter(strengthBars, strengthScore);
+      tickIconContainer.classList.add("hidden");
+      return;
+    }
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.missing;
     return;
   }
 
@@ -257,7 +274,7 @@ function validatePassword(e) {
   }
 }
 
-function validateConfirmPassword(value) {
+function validateConfirmPassword(value, onSubmission) {
   let length = value.length;
 
   const tickIconContainer =
@@ -266,7 +283,7 @@ function validateConfirmPassword(value) {
     );
 
   const errorMessages = {
-    missing: "Enter a password",
+    missing: "Confirm the password",
     mismatch: "Passwords don't match",
   };
 
@@ -281,8 +298,13 @@ function validateConfirmPassword(value) {
     );
 
   if (!length) {
-    errorMessageContainer.classList.add("hidden");
-    tickIconContainer.classList.add("hidden");
+    if (!onSubmission) {
+      errorMessageContainer.classList.add("hidden");
+      tickIconContainer.classList.add("hidden");
+      return;
+    }
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = errorMessages.missing;
     return;
   }
 
@@ -298,33 +320,54 @@ function validateConfirmPassword(value) {
   inputsValidationStatus.confirmPassword.checked = true;
 }
 
+function validateCheckbox(value, onSubmission) {
+  const errorMessageElement =
+    formElements.termsAndPrivacy.parentElement.parentElement.querySelector(
+      ".error-message",
+    );
+
+  const errorMessageContainer =
+    formElements.termsAndPrivacy.parentElement.parentElement.querySelector(
+      ".error-msg-container",
+    );
+
+  if (!value && onSubmission) {
+    errorMessageContainer.classList.remove("hidden");
+    errorMessageElement.textContent = "Accept the terms to continue";
+  } else {
+    errorMessageContainer.classList.add("hidden");
+  }
+
+  inputsValidationStatus.termsAndPrivacy.checked = true;
+}
+
 formElements.callsing.addEventListener("blur", (e) => {
-  validateCallsign(e);
+  validateCallsign(e.target.value, false);
 });
 
 formElements.callsing.addEventListener("input", (e) => {
   if (inputsValidationStatus.callsign.checked) {
-    validateCallsign(e);
+    validateCallsign(e.target.value, false);
   }
 });
 
 formElements.email.addEventListener("blur", (e) => {
-  validateEmail(e);
+  validateEmail(e.target.value);
 });
 
 formElements.email.addEventListener("input", (e) => {
   if (inputsValidationStatus.email.checked) {
-    validateEmail(e);
+    validateEmail(e.target.value);
   }
 });
 
 formElements.password.addEventListener("blur", (e) => {
-  validatePassword(e);
+  validatePassword(e.target.value);
 });
 
 formElements.password.addEventListener("input", (e) => {
   if (inputsValidationStatus.password.checked) {
-    validatePassword(e);
+    validatePassword(e.target.value);
   }
 });
 
@@ -336,6 +379,21 @@ formElements.confirmPassword.addEventListener("input", (e) => {
   if (inputsValidationStatus.confirmPassword.checked) {
     validateConfirmPassword(e.target.value);
   }
+});
+
+formElements.termsAndPrivacy.addEventListener("input", (e) => {
+  if (inputsValidationStatus.termsAndPrivacy.checked) {
+    validateCheckbox(e.target.checked, false);
+  }
+});
+
+formElements.submitBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  validateCallsign(formElements.callsing.value, true);
+  validateEmail(formElements.email.value, true);
+  validatePassword(formElements.password.value, true);
+  validateConfirmPassword(formElements.confirmPassword.value, true);
+  validateCheckbox(formElements.termsAndPrivacy.checked, true);
 });
 
 // FIX ERROR:
