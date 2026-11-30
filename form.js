@@ -10,7 +10,7 @@ export const formElements = {
 
 formElements.passwordsBtns.forEach((eyeBtn) => {
   eyeBtn.addEventListener("click", (e) => {
-    let inputElement = eyeBtn.previousElementSibling;
+    let inputElement = eyeBtn.parentElement.querySelector("input");
     let eyeImg = eyeBtn.querySelector("img");
     if (inputElement.type === "text") {
       inputElement.type = "password";
@@ -80,18 +80,30 @@ function validateCallsign(e) {
     badCharacter: "Use letters, numbers, _ or - only",
   };
 
+  const tickIconContainer =
+    formElements.callsing.parentElement.parentElement.querySelector(
+      ".tick-icon-container",
+    );
+
   const errorMessageElement =
-    formElements.callsing.parentElement.querySelector(".error-message");
+    formElements.callsing.parentElement.parentElement.querySelector(
+      ".error-message",
+    );
 
   const errorMessageContainer =
-    formElements.callsing.parentElement.querySelector(".error-msg-container");
+    formElements.callsing.parentElement.parentElement.querySelector(
+      ".error-msg-container",
+    );
 
   const infoMessageElement =
-    formElements.callsing.parentElement.querySelector(".info-msg");
+    formElements.callsing.parentElement.parentElement.querySelector(
+      ".info-msg",
+    );
 
   if (!length) {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.add("hidden");
     return;
   }
 
@@ -99,17 +111,21 @@ function validateCallsign(e) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.badCharacter;
+    tickIconContainer.classList.add("hidden");
   } else if (length < 3) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooShort;
+    tickIconContainer.classList.add("hidden");
   } else if (length > 20) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooLong;
+    tickIconContainer.classList.add("hidden");
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.remove("hidden");
   }
 
   inputsValidationStatus.callsign.checked = true;
@@ -119,23 +135,34 @@ function validateEmail(e) {
   const value = e.target.value;
   const errorMessage = "Enter a valid email, like you@example.com";
 
-  const errorMessageElement =
-    formElements.email.parentElement.querySelector(".error-message");
+  const tickIconContainer =
+    formElements.email.parentElement.parentElement.querySelector(
+      ".tick-icon-container",
+    );
 
-  const errorMessageContainer = formElements.email.parentElement.querySelector(
-    ".error-msg-container",
-  );
+  const errorMessageElement =
+    formElements.email.parentElement.parentElement.querySelector(
+      ".error-message",
+    );
+
+  const errorMessageContainer =
+    formElements.email.parentElement.parentElement.querySelector(
+      ".error-msg-container",
+    );
 
   if (!value.length) {
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.add("hidden");
     return;
   }
 
   if (!validationRegexs.email.test(value)) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessage;
+    tickIconContainer.classList.add("hidden");
   } else {
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.remove("hidden");
   }
 
   inputsValidationStatus.email.checked = true;
@@ -144,6 +171,11 @@ function validateEmail(e) {
 function validatePassword(e) {
   const value = e.target.value;
   let length = value.length;
+
+  const tickIconContainer =
+    formElements.password.parentElement.parentElement.querySelector(
+      ".tick-icon-container",
+    );
 
   const errorMessages = {
     missing: "Enter a password",
@@ -184,6 +216,7 @@ function validatePassword(e) {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
     updateStrenthMeter(strengthBars, strengthScore);
+    tickIconContainer.classList.add("hidden");
     return;
   }
 
@@ -192,9 +225,11 @@ function validatePassword(e) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooShort;
     strengthScore++;
+    tickIconContainer.classList.add("hidden");
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.remove("hidden");
     if (length >= 8 || length >= 12) {
       strengthScore++;
     }
@@ -225,6 +260,11 @@ function validatePassword(e) {
 function validateConfirmPassword(value) {
   let length = value.length;
 
+  const tickIconContainer =
+    formElements.confirmPassword.parentElement.parentElement.querySelector(
+      ".tick-icon-container",
+    );
+
   const errorMessages = {
     missing: "Enter a password",
     mismatch: "Passwords don't match",
@@ -242,14 +282,17 @@ function validateConfirmPassword(value) {
 
   if (!length) {
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.add("hidden");
     return;
   }
 
   if (formElements.password.value !== value) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.mismatch;
+    tickIconContainer.classList.add("hidden");
   } else {
     errorMessageContainer.classList.add("hidden");
+    tickIconContainer.classList.remove("hidden");
   }
 
   inputsValidationStatus.confirmPassword.checked = true;

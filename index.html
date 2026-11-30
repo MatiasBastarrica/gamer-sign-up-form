@@ -83,12 +83,17 @@
               <label for="callsign"
                 ><span class="text-accent">></span> Callsign</label
               >
-              <input
-                type="text"
-                name="callsign"
-                id="callsign"
-                placeholder="e.g. Vortex_07"
-              />
+              <div class="input-container">
+                <input
+                  type="text"
+                  name="callsign"
+                  id="callsign"
+                  placeholder="e.g. Vortex_07"
+                />
+                <div class="tick-icon-container hidden">
+                  <img src="./assets/images/icon-tick-20.svg" alt="" />
+                </div>
+              </div>
               <div class="input-field-validation-msgs">
                 <span class="info-msg"
                   >3–20 characters: letters, numbers, _ or -</span
@@ -107,12 +112,17 @@
               <label for="email"
                 ><span class="text-accent">></span> Email</label
               >
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="you@example.com"
-              />
+              <div class="input-container">
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="you@example.com"
+                />
+                <div class="tick-icon-container hidden">
+                  <img src="./assets/images/icon-tick-20.svg" alt="" />
+                </div>
+              </div>
               <div class="input-field-validation-msgs">
                 <span class="error-msg-container hidden">
                   <div class="wrapper">
@@ -131,8 +141,11 @@
             </div>
             <div class="input-field">
               <label for="password">> Password</label>
-              <div class="password-input-container">
+              <div class="input-container input-password-container">
                 <input type="password" name="password" id="password" />
+                <div class="tick-icon-container hidden">
+                  <img src="./assets/images/icon-tick-20.svg" alt="" />
+                </div>
                 <button type="button" class="toggle-password-btn">
                   <img src="./assets/images/icon-eye.svg" alt="" />
                 </button>
@@ -166,12 +179,15 @@
               <label for="confirm-password"
                 ><span class="text-accent">></span> Confirm</label
               >
-              <div class="password-input-container">
+              <div class="input-container input-password-container">
                 <input
                   type="password"
                   name="confirm-password"
                   id="confirm-password"
                 />
+                <div class="tick-icon-container hidden">
+                  <img src="./assets/images/icon-tick-20.svg" alt="" />
+                </div>
                 <button type="button" class="toggle-password-btn">
                   <img src="./assets/images/icon-eye.svg" alt="" />
                 </button>

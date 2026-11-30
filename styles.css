@@ -275,21 +275,34 @@ h1 {
   gap: 0.5rem;
 }
 
-.password-input-container {
+.input-container {
   position: relative;
 }
 
-.password-input-container input {
+.input-container input {
   width: 100%;
 }
 
-.toggle-password-btn {
+.tick-icon-container {
+  padding-block: 1px;
+}
+
+.toggle-password-btn,
+.tick-icon-container {
   position: absolute;
-  background-color: transparent;
-  border: none;
+  transform: translateY(50%);
   top: 0;
   right: 0.8rem;
-  transform: translateY(50%);
+}
+
+.input-password-container .tick-icon-container {
+  right: calc(20px + 1.6rem);
+}
+
+.toggle-password-btn {
+  background-color: transparent;
+  border: none;
+  right: 0.8rem;
 }
 
 .password-strength-container {
