@@ -190,6 +190,7 @@ button:hover {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  text-transform: uppercase;
 }
 
 h1 {
@@ -209,6 +210,18 @@ h1 {
 .operator-id-readout-status {
   text-transform: uppercase;
   font-weight: 400;
+}
+
+.toc .row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.separator {
+  height: 1px;
+  background-color: var(--clr-neutral-700);
+  flex-grow: 1;
 }
 
 /* ### FORM SECTION ### */

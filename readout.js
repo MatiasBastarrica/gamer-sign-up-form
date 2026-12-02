@@ -1,0 +1,43 @@
+export const readoutElements = {
+  callsign: document.querySelector(".callsign-toc"),
+  email: document.querySelector(".email-toc"),
+  password: document.querySelector(".password-toc"),
+  confirm: document.querySelector(".confirm-toc"),
+  terms: document.querySelector(".terms-toc"),
+  extraReadoutDesk: document.querySelector(".extra-readout-desk"),
+  operatorIdMobTab: document.querySelector(".operator-id-readout-mob-tab"),
+  operatorIdDesk: document.querySelector(".operator-id-readout-desk"),
+};
+
+export const readyFields = {
+  callsign: false,
+  email: false,
+  password: false,
+  confirm: false,
+  terms: false,
+};
+
+function getReadyCount() {
+  const fieldsArr = Object.keys(readyFields);
+  return fieldsArr.reduce((prev, curr) => {
+    if (readyFields[curr]) {
+      return prev + 1;
+    }
+    return prev;
+  }, 0);
+}
+
+function updateReadoutDisplay() {
+  const readyCount = getReadyCount();
+  const readyCountElement = document.querySelector(".ready-count");
+  readyCountElement.textContent = readyCount;
+}
+
+export function updateReadyFields(fieldName, ready) {
+  if (ready) {
+    readyFields[fieldName] = true;
+  } else {
+    readyFields[fieldName] = false;
+  }
+  updateReadoutDisplay();
+}

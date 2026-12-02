@@ -27,43 +27,46 @@
         <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
         <div class="operator-id-readout">
           <span>Operator ID</span>
-          <span class="callsign-tab-mob operator-id-readout-status"
-            >Unassigned</span
-          >
+          <span class="operator-id-readout-mob-tab">Unassigned</span>
           <!-- Dynamic: ready count, then "Provisioned" after success -->
-          <span class="ready-count-desk operator-id-readout-status hidden"
-            >[0]/5 ready</span
+          <span class="operator-id-readout-desk"
+            >[<span class="ready-count">0</span>]/5 ready</span
           >
         </div>
-        <div class="extra-readout-desk hidden">
+        <div class="extra-readout-desk">
           <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
           <h2>Unassigned</h2>
           <!-- Dynamic: row statuses -->
           <!-- Pending Required OK Locked -->
           <!-- Dynamic: fault codes shown on a row when its field has an error -->
           <!-- Missing Too short Too long Bad character Malformed Mismatch -->
-          <ul>
-            <li>
-              <span class="field">Callsign</span
-              ><span class="field-status">pending</span>
-            </li>
-            <li>
-              <span class="field">Email</span
-              ><span class="field-status">pending</span>
-            </li>
-            <li>
-              <span class="field">Password</span
-              ><span class="field-status">pending</span>
-            </li>
-            <li>
-              <span class="field">Confirm</span
-              ><span class="field-status">pending</span>
-            </li>
-            <li>
-              <span class="field">terms</span
-              ><span class="field-status">required</span>
-            </li>
-          </ul>
+          <div class="toc">
+            <div class="row">
+              <div class="col">Callsign</div>
+              <div class="separator"></div>
+              <span class="col callsign-toc">pending</span>
+            </div>
+            <div class="row">
+              <div class="col">Email</div>
+              <div class="separator"></div>
+              <span class="col email-toc">pending</span>
+            </div>
+            <div class="row">
+              <div class="col">Password</div>
+              <div class="separator"></div>
+              <span class="col password-toc">pending</span>
+            </div>
+            <div class="row">
+              <div class="col">Confirm</div>
+              <div class="separator"></div>
+              <span class="col confirm-toc">pending</span>
+            </div>
+            <div class="row">
+              <div class="col">terms</div>
+              <div class="separator"></div>
+              <span class="col terms-toc">required</span>
+            </div>
+          </div>
         </div>
       </section>
       <!-- Brand column ends -->
