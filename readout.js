@@ -7,6 +7,7 @@ export const readoutElements = {
   extraReadoutDesk: document.querySelector(".extra-readout-desk"),
   operatorIdMobTab: document.querySelector(".operator-id-readout-mob-tab"),
   operatorIdDesk: document.querySelector(".operator-id-readout-desk"),
+  callsignDeskTitle: document.querySelector(".callsign-desk-title"),
 };
 
 export const readyFields = {

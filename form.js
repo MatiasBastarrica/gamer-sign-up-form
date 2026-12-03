@@ -135,6 +135,7 @@ function validateCallsign(value, onSubmission) {
       updateReadyFields("callsign", false);
       formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
       readoutElements.operatorIdMobTab.textContent = "Unassigned";
+      readoutElements.callsignDeskTitle.textContent = "Unassigned";
       updateToc("callsign", "pending");
       return;
     }
@@ -142,6 +143,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.missing;
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
+    readoutElements.callsignDeskTitle.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.callsign.checked = true;
     updateReadyFields("callsign", false);
@@ -155,6 +157,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.badCharacter;
     updateToc("callsign", "bad character");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
+    readoutElements.callsignDeskTitle.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
@@ -164,6 +167,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.tooShort;
     updateToc("callsign", "too short");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
+    readoutElements.callsignDeskTitle.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
@@ -173,6 +177,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.tooLong;
     updateToc("callsign", "too long");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
+    readoutElements.callsignDeskTitle.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
@@ -183,6 +188,7 @@ function validateCallsign(value, onSubmission) {
     updateReadyFields("callsign", true);
     formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
     readoutElements.operatorIdMobTab.textContent = value;
+    readoutElements.callsignDeskTitle.textContent = value;
     updateToc("callsign", "ok");
   }
 
