@@ -41,3 +41,12 @@ export function updateReadyFields(fieldName, ready) {
   }
   updateReadoutDisplay();
 }
+
+export function updateToc(tocType, messageType) {
+  readoutElements[tocType].textContent = messageType;
+  if (messageType == "ok") {
+    readoutElements[tocType].style.color = "hsl(211 18% 68%)";
+  } else {
+    readoutElements[tocType].style.color = "hsl(4 100% 74%)";
+  }
+}

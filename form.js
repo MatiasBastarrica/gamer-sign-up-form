@@ -1,4 +1,4 @@
-import { readoutElements, updateReadyFields } from "./readout.js";
+import { readoutElements, updateReadyFields, updateToc } from "./readout.js";
 
 export const formElements = {
   callsing: document.querySelector("#callsign"),
@@ -135,6 +135,7 @@ function validateCallsign(value, onSubmission) {
       updateReadyFields("callsign", false);
       formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
       readoutElements.operatorIdMobTab.textContent = "Unassigned";
+      updateToc("callsign", "pending");
       return;
     }
     infoMessageElement.classList.add("hidden");
@@ -144,6 +145,7 @@ function validateCallsign(value, onSubmission) {
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.callsign.checked = true;
     updateReadyFields("callsign", false);
+    updateToc("callsign", "missing");
     return;
   }
 
@@ -151,6 +153,7 @@ function validateCallsign(value, onSubmission) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.badCharacter;
+    updateToc("callsign", "bad character");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
@@ -159,6 +162,7 @@ function validateCallsign(value, onSubmission) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooShort;
+    updateToc("callsign", "too short");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
@@ -167,6 +171,7 @@ function validateCallsign(value, onSubmission) {
     infoMessageElement.classList.add("hidden");
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.tooLong;
+    updateToc("callsign", "too long");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
@@ -178,6 +183,7 @@ function validateCallsign(value, onSubmission) {
     updateReadyFields("callsign", true);
     formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
     readoutElements.operatorIdMobTab.textContent = value;
+    updateToc("callsign", "ok");
   }
 
   inputsValidationStatus.callsign.checked = true;
@@ -210,6 +216,7 @@ function validateEmail(value, onSubmission) {
       tickIconContainer.classList.add("hidden");
       updateReadyFields("email", false);
       formElements.email.style.borderColor = "hsl(210 18% 42%)";
+      updateToc("email", "pending");
       return;
     }
     errorMessageContainer.classList.remove("hidden");
@@ -217,12 +224,14 @@ function validateEmail(value, onSubmission) {
     formElements.email.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.email.checked = true;
     updateReadyFields("email", false);
+    updateToc("email", "missing");
     return;
   }
 
   if (!validationRegexs.email.test(value)) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.invalid;
+    updateToc("email", "malformed");
     tickIconContainer.classList.add("hidden");
     updateReadyFields("email", false);
     formElements.email.style.borderColor = "hsl(4 100% 74%)";
@@ -231,6 +240,7 @@ function validateEmail(value, onSubmission) {
     tickIconContainer.classList.remove("hidden");
     updateReadyFields("email", true);
     formElements.email.style.borderColor = "hsl(210 18% 42%)";
+    updateToc("email", "ok");
   }
 
   inputsValidationStatus.email.checked = true;
@@ -288,6 +298,7 @@ function validatePassword(value, onSubmission) {
       tickIconContainer.classList.add("hidden");
       updateReadyFields("password", false);
       formElements.password.style.borderColor = "hsl(210 18% 42%)";
+      updateToc("password", "pending");
       return;
     }
     errorMessageContainer.classList.remove("hidden");
@@ -295,6 +306,7 @@ function validatePassword(value, onSubmission) {
     formElements.password.style.borderColor = "hsl(4 100% 74%)";
     updateReadyFields("password", false);
     inputsValidationStatus.password.checked = true;
+    updateToc("password", "missing");
     return;
   }
 
@@ -305,13 +317,14 @@ function validatePassword(value, onSubmission) {
     strengthScore++;
     tickIconContainer.classList.add("hidden");
     updateReadyFields("password", false);
-
+    updateToc("password", "too short");
     formElements.password.style.borderColor = "hsl(4 100% 74%)";
   } else {
     infoMessageElement.classList.remove("hidden");
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
     updateReadyFields("password", true);
+    updateToc("password", "ok");
 
     formElements.password.style.borderColor = "hsl(210 18% 42%)";
     if (length >= 8 || length >= 12) {
@@ -371,7 +384,7 @@ function validateConfirmPassword(value, onSubmission) {
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
       updateReadyFields("confirm", false);
-
+      updateToc("confirm", "pending");
       formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
       return;
     }
@@ -380,7 +393,7 @@ function validateConfirmPassword(value, onSubmission) {
     formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.confirmPassword.checked = true;
     updateReadyFields("confirm", false);
-
+    updateToc("confirm", "missing");
     return;
   }
 
@@ -389,13 +402,13 @@ function validateConfirmPassword(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.mismatch;
     tickIconContainer.classList.add("hidden");
     updateReadyFields("confirm", false);
-
+    updateToc("confirm", "mismatch");
     formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
   } else {
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
     updateReadyFields("confirm", true);
-
+    updateToc("confirm", "ok");
     formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
   }
 
@@ -413,20 +426,23 @@ function validateCheckbox(value, onSubmission) {
       ".error-msg-container",
     );
 
-  if (!value && onSubmission) {
+  if (!value) {
     if (onSubmission) {
       errorMessageContainer.classList.remove("hidden");
       errorMessageElement.textContent = "Accept the terms to continue";
       formElements.termsAndPrivacy.style.borderColor = "hsl(4 100% 74%)";
       inputsValidationStatus.termsAndPrivacy.checked = true;
+      updateToc("terms", "missing");
       updateReadyFields("terms", false);
     } else {
       updateReadyFields("terms", false);
+      updateToc("terms", "pending");
     }
   } else {
     errorMessageContainer.classList.add("hidden");
     formElements.termsAndPrivacy.style.borderColor = "hsl(210 18% 42%)";
     updateReadyFields("terms", true);
+    updateToc("terms", "ok");
   }
 
   inputsValidationStatus.termsAndPrivacy.checked = true;
