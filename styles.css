@@ -193,6 +193,13 @@ button:hover {
   text-transform: uppercase;
 }
 
+.display-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
 h1 {
   margin-block-start: 1.4rem;
 }

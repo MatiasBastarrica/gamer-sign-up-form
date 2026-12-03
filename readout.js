@@ -30,13 +30,16 @@ function getReadyCount() {
 
 function updateReadoutDisplay() {
   const readyCount = getReadyCount();
-  const readyCountElement = document.querySelector(".ready-count");
-  readyCountElement.textContent = readyCount;
-  if (readyCount === 5) {
-    readyCountElement.parentElement.style.color = "hsl(77 90% 59%)";
-  } else {
-    readyCountElement.parentElement.style.color = "hsl(211 18% 68%)";
-  }
+  const readyCountElements = document.querySelectorAll(".ready-count");
+  readyCountElements.forEach((readyCountElement) => {
+    readyCountElement.textContent = readyCount;
+
+    if (readyCount === 5) {
+      readyCountElement.parentElement.style.color = "hsl(77 90% 59%)";
+    } else {
+      readyCountElement.parentElement.style.color = "hsl(211 18% 68%)";
+    }
+  });
 }
 
 export function updateReadyFields(fieldName, ready) {
