@@ -214,6 +214,18 @@ h1 {
   border-block-start: 1px solid var(--clr-neutral-700);
 }
 
+.operator-id-readout .operator-id-readout-desk {
+  display: none;
+}
+
+.callsign-desk-title {
+  display: none;
+}
+
+.toc {
+  display: none;
+}
+
 .operator-id-readout-status {
   text-transform: uppercase;
   font-weight: 400;
@@ -246,6 +258,10 @@ h1 {
   text-transform: uppercase;
   padding-block-end: 0.8rem;
   border-block-end: 1px solid var(--clr-neutral-600);
+}
+
+.form-fields-info-desk {
+  display: none;
 }
 
 .header-title {
@@ -459,4 +475,52 @@ h1 {
 
 .success-section img {
   max-width: 72px;
+}
+
+/* ### MEDIA QUERIES ### */
+
+@media (min-width: 46.875rem) {
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+  }
+
+  main {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  main > * {
+    /* flex: 1; */
+  }
+
+  .display-section__header .operator-id-readout-desk {
+    display: none;
+  }
+
+  .operator-id-readout .operator-id-readout-desk {
+    display: inline;
+  }
+
+  .operator-id-readout-mob-tab {
+    display: none;
+  }
+
+  .toc {
+    display: block;
+  }
+
+  .callsign-desk-title {
+    display: block;
+  }
+
+  .form-fields-info-mob {
+    display: none;
+  }
+
+  .form-fields-info-desk {
+    display: inline;
+  }
 }
