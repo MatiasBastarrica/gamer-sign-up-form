@@ -6,6 +6,8 @@ import {
   getReadyCount,
 } from "./readout.js";
 
+import { showSuccessSection } from "./success.js";
+
 export const formElements = {
   callsign: document.querySelector("#callsign"),
   email: document.querySelector("#email"),
@@ -539,6 +541,7 @@ formElements.submitBtn.addEventListener("click", (e) => {
   if (getReadyCount() === 5) {
     formElements.submitBtn.textContent = "Transmitting_";
     lockRevealedPasswords();
+    setTimeout(showSuccessSection, 3000);
   } else {
     focusOnInvalid();
   }
