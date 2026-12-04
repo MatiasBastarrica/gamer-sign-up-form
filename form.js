@@ -19,13 +19,12 @@ export const formElements = {
 formElements.passwordsBtns.forEach((eyeBtn) => {
   eyeBtn.addEventListener("click", (e) => {
     let inputElement = eyeBtn.parentElement.querySelector("input");
-    let eyeImg = eyeBtn.querySelector("img");
     if (inputElement.type === "text") {
       inputElement.type = "password";
-      eyeImg.src = "./assets/images/icon-eye.svg";
+      eyeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20"><path stroke="#9fadbc" stroke-linecap="square" stroke-width="1.25" d="M1.667 10s3-5.833 8.333-5.833S18.334 10 18.334 10s-3 5.833-8.334 5.833S1.667 10 1.667 10Z"/><path stroke="#9fadbc" stroke-linecap="square" stroke-width="1.25" d="m10 7.5 2.5 2.5-2.5 2.5L7.5 10z"/></svg>`;
     } else {
       inputElement.type = "text";
-      eyeImg.src = "./assets/images/icon-eye-off.svg";
+      eyeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20"><path stroke="#bff538" stroke-linecap="square" stroke-width="1.25" d="M8.333 4.333A7.5 7.5 0 0 1 10 4.167c5.333 0 8.333 5.833 8.333 5.833a14.2 14.2 0 0 1-2 2.75M5.334 5.417C3 7 1.667 10 1.667 10s3 5.833 8.333 5.833a8 8 0 0 0 4.334-1.333M2.5 2.5l15 15"/></svg>`;
     }
   });
 });
@@ -61,6 +60,18 @@ function focusOnInvalid() {
   if (invalidFieldName) {
     formElements[invalidFieldName].focus();
   }
+}
+
+function lockRevealedPasswords() {
+  [formElements.password, formElements.confirmPassword].forEach(
+    (passwordInput) => {
+      const eyeBtn = passwordInput.parentElement.querySelector("button");
+      if (passwordInput.type === "text") {
+        passwordInput.type = "password";
+        eyeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20"><path stroke="#9fadbc" stroke-linecap="square" stroke-width="1.25" d="M1.667 10s3-5.833 8.333-5.833S18.334 10 18.334 10s-3 5.833-8.334 5.833S1.667 10 1.667 10Z"/><path stroke="#9fadbc" stroke-linecap="square" stroke-width="1.25" d="m10 7.5 2.5 2.5-2.5 2.5L7.5 10z"/></svg>`;
+      }
+    },
+  );
 }
 
 function updateStrengthMeter(levels, levelScore) {
@@ -527,6 +538,7 @@ formElements.submitBtn.addEventListener("click", (e) => {
   validateCheckbox(formElements.termsAndPrivacy.checked, true);
   if (getReadyCount() === 5) {
     formElements.submitBtn.textContent = "Transmitting_";
+    lockRevealedPasswords();
   } else {
     focusOnInvalid();
   }
