@@ -14,11 +14,11 @@ export const readyFields = {
   callsign: false,
   email: false,
   password: false,
-  confirm: false,
-  terms: false,
+  confirmPassword: false,
+  termsAndPrivacy: false,
 };
 
-function getReadyCount() {
+export function getReadyCount() {
   const fieldsArr = Object.keys(readyFields);
   return fieldsArr.reduce((prev, curr) => {
     if (readyFields[curr]) {

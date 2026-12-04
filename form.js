@@ -1,7 +1,13 @@
-import { readoutElements, updateReadyFields, updateToc } from "./readout.js";
+import {
+  readoutElements,
+  updateReadyFields,
+  updateToc,
+  readyFields,
+  getReadyCount,
+} from "./readout.js";
 
 export const formElements = {
-  callsing: document.querySelector("#callsign"),
+  callsign: document.querySelector("#callsign"),
   email: document.querySelector("#email"),
   password: document.querySelector("#password"),
   confirmPassword: document.querySelector("#confirm-password"),
@@ -46,6 +52,16 @@ const inputsValidationStatus = {
     checked: false,
   },
 };
+
+function focusOnInvalid() {
+  const fieldNames = Object.keys(readyFields);
+  const invalidFieldName = fieldNames.find(
+    (fieldName) => !readyFields[fieldName],
+  );
+  if (invalidFieldName) {
+    formElements[invalidFieldName].focus();
+  }
+}
 
 function updateStrengthMeter(levels, levelScore) {
   levels.forEach((levelBar, index) => {
@@ -108,22 +124,22 @@ function validateCallsign(value, onSubmission) {
   };
 
   const tickIconContainer =
-    formElements.callsing.parentElement.parentElement.querySelector(
+    formElements.callsign.parentElement.parentElement.querySelector(
       ".tick-icon-container",
     );
 
   const errorMessageElement =
-    formElements.callsing.parentElement.parentElement.querySelector(
+    formElements.callsign.parentElement.parentElement.querySelector(
       ".error-message",
     );
 
   const errorMessageContainer =
-    formElements.callsing.parentElement.parentElement.querySelector(
+    formElements.callsign.parentElement.parentElement.querySelector(
       ".error-msg-container",
     );
 
   const infoMessageElement =
-    formElements.callsing.parentElement.parentElement.querySelector(
+    formElements.callsign.parentElement.parentElement.querySelector(
       ".info-msg",
     );
 
@@ -133,7 +149,7 @@ function validateCallsign(value, onSubmission) {
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
       updateReadyFields("callsign", false);
-      formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
+      formElements.callsign.style.borderColor = "hsl(210 18% 42%)";
       readoutElements.operatorIdMobTab.textContent = "Unassigned";
       readoutElements.callsignDeskTitle.textContent = "Unassigned";
       updateToc("callsign", "pending");
@@ -144,7 +160,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.missing;
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     readoutElements.callsignDeskTitle.textContent = "Unassigned";
-    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
+    formElements.callsign.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.callsign.checked = true;
     updateReadyFields("callsign", false);
     updateToc("callsign", "missing");
@@ -158,7 +174,7 @@ function validateCallsign(value, onSubmission) {
     updateToc("callsign", "bad character");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     readoutElements.callsignDeskTitle.textContent = "Unassigned";
-    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
+    formElements.callsign.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
   } else if (length < 3) {
@@ -168,7 +184,7 @@ function validateCallsign(value, onSubmission) {
     updateToc("callsign", "too short");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     readoutElements.callsignDeskTitle.textContent = "Unassigned";
-    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
+    formElements.callsign.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
   } else if (length > 20) {
@@ -178,7 +194,7 @@ function validateCallsign(value, onSubmission) {
     updateToc("callsign", "too long");
     readoutElements.operatorIdMobTab.textContent = "Unassigned";
     readoutElements.callsignDeskTitle.textContent = "Unassigned";
-    formElements.callsing.style.borderColor = "hsl(4 100% 74%)";
+    formElements.callsign.style.borderColor = "hsl(4 100% 74%)";
     tickIconContainer.classList.add("hidden");
     updateReadyFields("callsign", false);
   } else {
@@ -186,7 +202,7 @@ function validateCallsign(value, onSubmission) {
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
     updateReadyFields("callsign", true);
-    formElements.callsing.style.borderColor = "hsl(210 18% 42%)";
+    formElements.callsign.style.borderColor = "hsl(210 18% 42%)";
     readoutElements.operatorIdMobTab.textContent = value;
     readoutElements.callsignDeskTitle.textContent = value;
     updateToc("callsign", "ok");
@@ -389,7 +405,7 @@ function validateConfirmPassword(value, onSubmission) {
     if (!onSubmission) {
       errorMessageContainer.classList.add("hidden");
       tickIconContainer.classList.add("hidden");
-      updateReadyFields("confirm", false);
+      updateReadyFields("confirmPassword", false);
       updateToc("confirm", "pending");
       formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
       return;
@@ -398,7 +414,7 @@ function validateConfirmPassword(value, onSubmission) {
     errorMessageElement.textContent = errorMessages.missing;
     formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
     inputsValidationStatus.confirmPassword.checked = true;
-    updateReadyFields("confirm", false);
+    updateReadyFields("confirmPassword", false);
     updateToc("confirm", "missing");
     return;
   }
@@ -407,13 +423,13 @@ function validateConfirmPassword(value, onSubmission) {
     errorMessageContainer.classList.remove("hidden");
     errorMessageElement.textContent = errorMessages.mismatch;
     tickIconContainer.classList.add("hidden");
-    updateReadyFields("confirm", false);
+    updateReadyFields("confirmPassword", false);
     updateToc("confirm", "mismatch");
     formElements.confirmPassword.style.borderColor = "hsl(4 100% 74%)";
   } else {
     errorMessageContainer.classList.add("hidden");
     tickIconContainer.classList.remove("hidden");
-    updateReadyFields("confirm", true);
+    updateReadyFields("confirmPassword", true);
     updateToc("confirm", "ok");
     formElements.confirmPassword.style.borderColor = "hsl(210 18% 42%)";
   }
@@ -439,26 +455,26 @@ function validateCheckbox(value, onSubmission) {
       formElements.termsAndPrivacy.style.borderColor = "hsl(4 100% 74%)";
       inputsValidationStatus.termsAndPrivacy.checked = true;
       updateToc("terms", "missing");
-      updateReadyFields("terms", false);
+      updateReadyFields("termsAndPrivacy", false);
     } else {
-      updateReadyFields("terms", false);
+      updateReadyFields("termsAndPrivacy", false);
       updateToc("terms", "pending");
     }
   } else {
     errorMessageContainer.classList.add("hidden");
     formElements.termsAndPrivacy.style.borderColor = "hsl(210 18% 42%)";
-    updateReadyFields("terms", true);
+    updateReadyFields("termsAndPrivacy", true);
     updateToc("terms", "ok");
   }
 
   inputsValidationStatus.termsAndPrivacy.checked = true;
 }
 
-formElements.callsing.addEventListener("blur", (e) => {
+formElements.callsign.addEventListener("blur", (e) => {
   validateCallsign(e.target.value, false);
 });
 
-formElements.callsing.addEventListener("input", (e) => {
+formElements.callsign.addEventListener("input", (e) => {
   if (inputsValidationStatus.callsign.checked) {
     validateCallsign(e.target.value, false);
   }
@@ -504,11 +520,16 @@ formElements.termsAndPrivacy.addEventListener("input", (e) => {
 
 formElements.submitBtn.addEventListener("click", (e) => {
   e.preventDefault();
-  validateCallsign(formElements.callsing.value, true);
+  validateCallsign(formElements.callsign.value, true);
   validateEmail(formElements.email.value, true);
   validatePassword(formElements.password.value, true);
   validateConfirmPassword(formElements.confirmPassword.value, true);
   validateCheckbox(formElements.termsAndPrivacy.checked, true);
+  if (getReadyCount() === 5) {
+    formElements.submitBtn.textContent = "Transmitting_";
+  } else {
+    focusOnInvalid();
+  }
 });
 
 // FIX ERROR:
