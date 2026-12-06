@@ -288,20 +288,30 @@ h1 {
   padding: 0.6rem 1rem;
 }
 
-.form-section input:hover,
-.form-section input:focus {
+.form-section input:hover {
   border-color: var(--clr-neutral-50);
   cursor: pointer;
 }
 
-.form-section a:hover,
-.form-section a:focus {
+.form-section input:focus {
+  outline: 2px solid var(--lime-500);
+}
+
+.form-section a:hover {
   color: var(--clr-neutral-50);
 }
 
-.form-section .submit-btn:hover,
-.form-section .submit-btn:focus {
+.form-section a:focus {
+  outline: 2px solid var(--lime-500);
+}
+
+.form-section .submit-btn:hover {
   background-color: var(--clr-neutral-50);
+}
+
+.form-section .submit-btn:focus,
+.toggle-password-btn:focus {
+  outline: 2px solid var(--lime-500);
 }
 
 .form-section label {
@@ -430,7 +440,7 @@ h1 {
   }
 
   &:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--lime-500);
     outline-offset: 2px;
   }
 
